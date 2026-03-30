@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somma Massima</title>
+<style>
+#numero{
+color: blue;
+font-size: large;
+text-align: center;
+margin-top: 20px;
+}
+input{
+margin: 5px;
+width: 80px;
+}
+button{
+margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<p>Inserisci quattro numeri e troverò i due con somma massima</p>
+
+<input id="num1" type="number" placeholder="Numero 1">
+<input id="num2" type="number" placeholder="Numero 2">
+<input id="num3" type="number" placeholder="Numero 3">
+<input id="num4" type="number" placeholder="Numero 4"><br>
+
+<button onclick="trovaSommaMassima()">Calcola</button>
+
+<div id="numero">----</div>
+
+<script>
+function trovaSommaMassima(){
+let a = parseInt(document.getElementById("num1").value);
+let b = parseInt(document.getElementById("num2").value);
+let c = parseInt(document.getElementById("num3").value);
+let d = parseInt(document.getElementById("num4").value);
+
+let numeri = [a, b, c, d];
+
+numeri.sort((x, y) => y - x); // ordino dal più grande al più piccolo
+let sommaMassima = numeri[0] + numeri[1];
+
+document.getElementById("numero").innerHTML =
+`I due numeri con somma massima sono ${numeri[0]} e ${numeri[1]} = ${sommaMassima}`;
+}
+</script>
+</body>
+</html>
